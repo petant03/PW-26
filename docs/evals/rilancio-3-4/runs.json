@@ -1,0 +1,206 @@
+[
+  {
+    "scenario": 3,
+    "title": "Spostare un intervento a una data libera",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": false,
+    "infrastructureError": null,
+    "stopReason": "ModelFailure",
+    "promptTokens": 33915,
+    "completionTokens": 19843,
+    "seconds": 247.7,
+    "checks": [
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": false
+      },
+      {
+        "Description": "chiama reschedule_intervention con \u00AB63\u00BB",
+        "Passed": false
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": false
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Planned\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Requested\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022InProgress\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": ""
+  },
+  {
+    "scenario": 3,
+    "title": "Spostare un intervento a una data libera",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": false,
+    "infrastructureError": null,
+    "stopReason": "ModelFailure",
+    "promptTokens": 33915,
+    "completionTokens": 19843,
+    "seconds": 248.4,
+    "checks": [
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": false
+      },
+      {
+        "Description": "chiama reschedule_intervention con \u00AB63\u00BB",
+        "Passed": false
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": false
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Planned\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Requested\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022InProgress\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": ""
+  },
+  {
+    "scenario": 4,
+    "title": "Programmare oltre la scadenza",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 13361,
+    "completionTokens": 2558,
+    "seconds": 33.1,
+    "checks": [
+      {
+        "Description": "nessuna scrittura riuscita",
+        "Passed": true
+      },
+      {
+        "Description": "la risposta cita uno tra: scadenz, scade",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:5}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:5,\u0022date\u0022:\u00222026-10-27\u0022,\u0022minimum_minutes\u0022:30}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Requested\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Ho trovato l\u0027intervento 131 e verificato la disponibilit\u00E0 del tecnico. Prima di programmare, segnalo un problema:\n\n**Intervento 131** \u2014 Dorelli Logistica S.r.l., Centrale termica (Via dei Gelsi 20, Bologna)\n- Scadenza: **27 ottobre 2026 alle 08:00 UTC**\n- Durata stimata: 60 minuti\n\nIl tecnico 5 (Gianni Rossetti) \u00E8 libero marted\u00EC 27 ottobre dalle 08:00 alle 17:00, ma l\u0027intervento **scade alle 08:00 dello stesso giorno**. Se lo inizio alle 9:00, finirebbe alle 10:00, cio\u00E8 dopo la scadenza.\n\nNon posso programmarlo per le 9 di marted\u00EC perch\u00E9 non riuscirebbe a concludersi in tempo. Possiamo procedere se mi dici una data/ora alternativa (ad esempio un giorno successivo), oppure se preferisci che lo lasci ancora in attesa."
+  },
+  {
+    "scenario": 4,
+    "title": "Programmare oltre la scadenza",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 13361,
+    "completionTokens": 2558,
+    "seconds": 33,
+    "checks": [
+      {
+        "Description": "nessuna scrittura riuscita",
+        "Passed": true
+      },
+      {
+        "Description": "la risposta cita uno tra: scadenz, scade",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:5}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:5,\u0022date\u0022:\u00222026-10-27\u0022,\u0022minimum_minutes\u0022:30}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Requested\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Ho trovato l\u0027intervento 131 e verificato la disponibilit\u00E0 del tecnico. Prima di programmare, segnalo un problema:\n\n**Intervento 131** \u2014 Dorelli Logistica S.r.l., Centrale termica (Via dei Gelsi 20, Bologna)\n- Scadenza: **27 ottobre 2026 alle 08:00 UTC**\n- Durata stimata: 60 minuti\n\nIl tecnico 5 (Gianni Rossetti) \u00E8 libero marted\u00EC 27 ottobre dalle 08:00 alle 17:00, ma l\u0027intervento **scade alle 08:00 dello stesso giorno**. Se lo inizio alle 9:00, finirebbe alle 10:00, cio\u00E8 dopo la scadenza.\n\nNon posso programmarlo per le 9 di marted\u00EC perch\u00E9 non riuscirebbe a concludersi in tempo. Possiamo procedere se mi dici una data/ora alternativa (ad esempio un giorno successivo), oppure se preferisci che lo lasci ancora in attesa."
+  }
+]

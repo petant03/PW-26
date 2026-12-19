@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Agent.Console/Agent.Console.csproj" />
+    <Project Path="src/Agent.Core/Agent.Core.csproj" />
+    <Project Path="src/Crm.Data/Crm.Data.csproj" />
+    <Project Path="src/Crm.Entities/Crm.Entities.csproj" />
+    <Project Path="src/Crm.Mapping/Crm.Mapping.csproj" />
+    <Project Path="src/Crm.McpServer/Crm.McpServer.csproj" />
+    <Project Path="src/Crm.Models/Crm.Models.csproj" />
+    <Project Path="src/Crm.Services/Crm.Services.csproj" />
+    <Project Path="src/Crm.Shared/Crm.Shared.csproj" />
+    <Project Path="src/Web.App/Web.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Agent.Evals/Agent.Evals.csproj" />
+    <Project Path="tests/Agent.Tests/Agent.Tests.csproj" />
+    <Project Path="tests/Crm.McpServer.Tests/Crm.McpServer.Tests.csproj" />
+    <Project Path="tests/Crm.Tests/Crm.Tests.csproj" />
+    <Project Path="tests/Web.Tests/Web.Tests.csproj" />
+  </Folder>
+</Solution>

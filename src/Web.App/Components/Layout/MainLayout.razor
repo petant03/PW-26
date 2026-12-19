@@ -1,0 +1,47 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject SessionState Session
+
+<MudThemeProvider />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<MudLayout>
+    <MudAppBar Elevation="1" Color="Color.Primary">
+        <MudIcon Icon="@Icons.Material.Filled.Build" Class="mr-3" />
+        <MudText Typo="Typo.h6">Assistente interventi</MudText>
+        <MudButton Href="/" Color="Color.Inherit" Class="ml-4">Chat</MudButton>
+        <MudButton Href="/calendario" Color="Color.Inherit">Calendario</MudButton>
+        <MudButton Href="/log"Color="Color.Inherit">Log</MudButton>
+        <MudSpacer />
+        <MudText Class="mr-2">Ruolo</MudText>
+        <MudSelect T="UserRole" Variant="Variant.Outlined" Dense="true" Margin="Margin.Dense"
+                   Style="max-width: 220px; background: white; border-radius: 4px;"
+                   Value="Session.Role" ValueChanged="Session.SetRole">
+            @foreach (var profile in RoleProfile.All)
+            {
+                <MudSelectItem T="UserRole" Value="@profile.Role">@profile.DisplayName</MudSelectItem>
+            }
+        </MudSelect>
+    </MudAppBar>
+    <MudMainContent>
+        <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
+            @Body
+        </MudContainer>
+    </MudMainContent>
+</MudLayout>
+
+<div id="blazor-error-ui" data-nosnippet>
+    Si è verificato un errore.
+    <a href="." class="reload">Ricarica</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    protected override void OnInitialized() => Session.Changed += OnSessionChanged;
+
+    private void OnSessionChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Session.Changed -= OnSessionChanged;
+}

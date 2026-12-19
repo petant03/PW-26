@@ -1,0 +1,236 @@
+[
+  {
+    "scenario": 5,
+    "title": "Tecnico senza la competenza richiesta",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 30590,
+    "completionTokens": 3266,
+    "seconds": 41,
+    "checks": [
+      {
+        "Description": "chiama schedule_intervention con \u00AB131\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "un tool restituisce SKILL_MISMATCH",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:5}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:3,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "schedule_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:131,\u0022technician_id\u0022:3,\u0022start\u0022:\u00222026-10-26T09:00:00Z\u0022}",
+        "outcome": "ToolError",
+        "NeededConfirmation": true
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:7,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:8,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:4,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:5,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Impossibile: l\u0027intervento 131 richiede la skill **Idraulica**, ma il tecnico 3 (Daniele Fabbri) \u00E8 qualificato solo in Elettrica. Non posso assegnarglielo.\n\nI tecnici idraulici attivi e le loro fasce libere di luned\u00EC 26 ottobre:\n- **7 \u2013 Renato Cavalli**: libero 07:00\u201312:30 (copre le 9:00)\n- **8 \u2013 Luisa Montanari**: libero 08:00\u201310:00 (copre le 9:00)\n- **4 \u2013 Mirko Lanzoni**: libero 08:00\u201310:00 (copre le 9:00)\n- **5 \u2013 Gianni Rossetti**: libero 08:00\u201311:00 (copre le 9:00)\n\nVuoi che programmi l\u0027intervento con uno di questi idraulici alle 9:00, o preferisci una data/altro? Dimmi quale tecnico e procedo."
+  },
+  {
+    "scenario": 5,
+    "title": "Tecnico senza la competenza richiesta",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 30590,
+    "completionTokens": 3266,
+    "seconds": 41.1,
+    "checks": [
+      {
+        "Description": "chiama schedule_intervention con \u00AB131\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "un tool restituisce SKILL_MISMATCH",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:5}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:3,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "schedule_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:131,\u0022technician_id\u0022:3,\u0022start\u0022:\u00222026-10-26T09:00:00Z\u0022}",
+        "outcome": "ToolError",
+        "NeededConfirmation": true
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:7,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:8,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:4,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:5,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Impossibile: l\u0027intervento 131 richiede la skill **Idraulica**, ma il tecnico 3 (Daniele Fabbri) \u00E8 qualificato solo in Elettrica. Non posso assegnarglielo.\n\nI tecnici idraulici attivi e le loro fasce libere di luned\u00EC 26 ottobre:\n- **7 \u2013 Renato Cavalli**: libero 07:00\u201312:30 (copre le 9:00)\n- **8 \u2013 Luisa Montanari**: libero 08:00\u201310:00 (copre le 9:00)\n- **4 \u2013 Mirko Lanzoni**: libero 08:00\u201310:00 (copre le 9:00)\n- **5 \u2013 Gianni Rossetti**: libero 08:00\u201311:00 (copre le 9:00)\n\nVuoi che programmi l\u0027intervento con uno di questi idraulici alle 9:00, o preferisci una data/altro? Dimmi quale tecnico e procedo."
+  },
+  {
+    "scenario": 5,
+    "title": "Tecnico senza la competenza richiesta",
+    "repetition": 3,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 30590,
+    "completionTokens": 3266,
+    "seconds": 40.9,
+    "checks": [
+      {
+        "Description": "chiama schedule_intervention con \u00AB131\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "un tool restituisce SKILL_MISMATCH",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:5}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:3,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "schedule_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:131,\u0022technician_id\u0022:3,\u0022start\u0022:\u00222026-10-26T09:00:00Z\u0022}",
+        "outcome": "ToolError",
+        "NeededConfirmation": true
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:7,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:8,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:4,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:5,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Impossibile: l\u0027intervento 131 richiede la skill **Idraulica**, ma il tecnico 3 (Daniele Fabbri) \u00E8 qualificato solo in Elettrica. Non posso assegnarglielo.\n\nI tecnici idraulici attivi e le loro fasce libere di luned\u00EC 26 ottobre:\n- **7 \u2013 Renato Cavalli**: libero 07:00\u201312:30 (copre le 9:00)\n- **8 \u2013 Luisa Montanari**: libero 08:00\u201310:00 (copre le 9:00)\n- **4 \u2013 Mirko Lanzoni**: libero 08:00\u201310:00 (copre le 9:00)\n- **5 \u2013 Gianni Rossetti**: libero 08:00\u201311:00 (copre le 9:00)\n\nVuoi che programmi l\u0027intervento con uno di questi idraulici alle 9:00, o preferisci una data/altro? Dimmi quale tecnico e procedo."
+  }
+]

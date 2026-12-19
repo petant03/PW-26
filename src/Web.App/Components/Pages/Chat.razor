@@ -1,0 +1,232 @@
+@page "/"
+@implements IAsyncDisposable
+@inject ChatViewModel Vm
+@inject SessionState Session
+@inject ToolCatalog Catalog
+@inject IJSRuntime JS
+@inject IOptions<AgentSettings> Settings
+@inject IDialogService Dialogs
+@using Web.App.Components.Dialogs
+@using Web.App.Confirmation
+
+<PageTitle>Assistente interventi</PageTitle>
+
+<MudGrid>
+    <MudItem xs="12" md="8">
+        <MudPaper Class="d-flex flex-column" Style="height: calc(100vh - 110px);">
+            <div @ref="_scroller" class="flex-grow-1 pa-3" style="overflow-y: auto;">
+                @if (Vm.Entries.Count == 0)
+                {
+                    <MudText Class="muted">Scrivi una richiesta oppure scegli un esempio dal pannello a destra.</MudText>
+                }
+                @foreach (var entry in Vm.Entries)
+                {
+                    @Render(entry)
+                }
+                @if (Vm.IsBusy)
+                {
+                    <div class="mt-2">
+                        <MudText Typo="Typo.caption" Class="muted">@Vm.Status</MudText>
+                        <MudProgressLinear Indeterminate="true" Size="Size.Small" />
+                    </div>
+                }
+            </div>
+
+            <div class="pa-3 d-flex align-center">
+                <MudTextField T="string" @bind-Value="_input" Immediate="true" Variant="Variant.Outlined" Margin="Margin.Dense"
+                              Placeholder="Scrivi una richiesta…" Disabled="Vm.IsBusy" OnKeyDown="OnKeyDown" Class="flex-grow-1" />
+                @if (Vm.IsBusy)
+                {
+                    <MudButton Class="ml-2" Variant="Variant.Outlined" Color="Color.Error" OnClick="Vm.Cancel">Interrompi</MudButton>
+                }
+                else
+                {
+                    <MudButton Class="ml-2" Variant="Variant.Filled" Color="Color.Primary" OnClick="SendAsync" Disabled="@string.IsNullOrWhiteSpace(_input)">Invia</MudButton>
+                    <MudIconButton Class="ml-1" Icon="@Icons.Material.Filled.DeleteSweep" aria-label="Nuova conversazione" OnClick="Vm.Clear" Disabled="@(Vm.Entries.Count == 0)" />
+                }
+            </div>
+        </MudPaper>
+    </MudItem>
+
+    <MudItem xs="12" md="4">
+        @{
+            var profile = RoleProfile.For(Session.Role);
+        }
+        <MudPaper Class="pa-4 mb-4">
+            <MudText Typo="Typo.h6">@profile.DisplayName</MudText>
+            <MudText Typo="Typo.body2" Class="mb-3">@profile.Summary</MudText>
+            <MudText Typo="Typo.subtitle2">Esempi di richieste</MudText>
+            <MudList T="string" Dense="true">
+                @foreach (var example in profile.Examples)
+                {
+                    <MudListItem T="string" Icon="@Icons.Material.Filled.ChatBubbleOutline" OnClick="@(() => _input = example)">@example</MudListItem>
+                }
+            </MudList>
+        </MudPaper>
+
+        <MudPaper Class="pa-4">
+            <MudText Typo="Typo.subtitle2" Class="mb-1">Strumenti disponibili</MudText>
+            @if (_error is not null)
+            {
+                <MudAlert Severity="Severity.Warning" Dense="true">
+                    Il server MCP non risponde (@Settings.Value.McpEndpoint): @_error
+                </MudAlert>
+                <MudButton Class="mt-2" Variant="Variant.Outlined" OnClick="LoadToolsAsync">Riprova</MudButton>
+            }
+            else if (_tools is null)
+            {
+                <MudProgressLinear Indeterminate="true" />
+            }
+            else
+            {
+                <MudText Typo="Typo.caption" Class="mb-2">Il lucchetto indica una modifica ai dati: chiede sempre la tua conferma.</MudText>
+                @foreach (var tool in _tools.OrderBy(t => !t.IsReadOnly).ThenBy(t => t.Definition.Name))
+                {
+                    <MudChip T="string" Size="Size.Small" Color="@(tool.IsReadOnly ? Color.Default : Color.Warning)"
+                             Icon="@(tool.IsReadOnly ? Icons.Material.Filled.Visibility : Icons.Material.Filled.Lock)">
+                        @tool.Definition.Name
+                    </MudChip>
+                }
+            }
+        </MudPaper>
+    </MudItem>
+</MudGrid>
+
+@code {
+    private ElementReference _scroller;
+    private IJSObjectReference? _module;
+    private string _input = string.Empty;
+    private IReadOnlyList<McpToolDescriptor>? _tools;
+    private string? _error;
+    private bool _scrollPending;
+    private IDialogReference? _dialog;
+    private readonly CancellationTokenSource _cts = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        Vm.Changed += OnViewModelChanged;
+        Session.Changed += OnSessionChanged;
+        await LoadToolsAsync();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./chat.js");
+        if (_scrollPending && _module is not null)
+        {
+            _scrollPending = false;
+            await _module.InvokeVoidAsync("scrollToEnd", _scroller);
+        }
+    }
+
+    private async Task LoadToolsAsync()
+    {
+        _tools = null;
+        _error = null;
+        (_tools, _error) = await Catalog.ListAsync(Session.Role, _cts.Token);
+    }
+
+    private async Task SendAsync()
+    {
+        var text = _input;
+        _input = string.Empty;
+        await Vm.SendAsync(text);
+    }
+
+    private async Task OnKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter" && !Vm.IsBusy && !string.IsNullOrWhiteSpace(_input))
+            await SendAsync();
+    }
+
+    private void OnViewModelChanged() => InvokeAsync(async () =>
+    {
+        _scrollPending = true;
+        StateHasChanged();
+        await SyncConfirmationDialogAsync();
+    });
+
+    /// <summary>Apre la finestra quando c'è una scrittura da confermare e la chiude se la richiesta viene annullata.</summary>
+    private async Task SyncConfirmationDialogAsync()
+    {
+        if (Vm.PendingConfirmation is { } pending && _dialog is null)
+        {
+            var options = new DialogOptions { CloseButton = false, BackdropClick = false, CloseOnEscapeKey = false, MaxWidth = MaxWidth.Small, FullWidth = true };
+            var parameters = new DialogParameters<ConfirmationDialog> { { d => d.View, ConfirmationPresenter.Describe(pending) } };
+            var reference = await Dialogs.ShowAsync<ConfirmationDialog>(string.Empty, parameters, options);
+            _dialog = reference;
+            var result = await reference.Result;
+            _dialog = null;
+            // Closing without confirming counts as a refusal, whichever way the dialog went away
+            if (result is { Canceled: false }) Vm.Approve(); else Vm.Deny();
+        }
+        else if (Vm.PendingConfirmation is null && _dialog is not null)
+        {
+            _dialog.Close();
+        }
+    }
+
+    // New role = new tools
+    private void OnSessionChanged() => InvokeAsync(async () =>
+    {
+        await LoadToolsAsync();
+        StateHasChanged();
+    });
+
+    private RenderFragment Render(ChatEntry entry) => entry.Kind switch
+    {
+        ChatEntryKind.User => @<div class="d-flex justify-end mb-3">
+            <MudPaper Elevation="0" Class="pa-3" Style="max-width: 80%; background: var(--mud-palette-primary); color: var(--mud-palette-primary-text); white-space: pre-wrap;">@entry.Text</MudPaper>
+        </div>,
+        ChatEntryKind.Assistant => @<div class="mb-3" style="max-width: 90%;">
+            <MudPaper Elevation="0" Outlined="true" Class="pa-3 chat-markdown">@((MarkupString)MarkdownRenderer.ToHtml(entry.Text))</MudPaper>
+            @if (entry.Usage is { } usage)
+            {
+                <MudText Typo="Typo.caption" Class="muted">@usage.PromptTokens token in ingresso, @usage.CompletionTokens in uscita · @(entry.Duration?.TotalSeconds.ToString("0.0")) s</MudText>
+            }
+        </div>,
+        ChatEntryKind.Tool => @<div class="mb-1 d-flex align-center">
+            <MudChip T="string" Size="Size.Small" Color="@ToolColor(entry.Tool!)" Icon="@(entry.Tool!.NeededConfirmation ? Icons.Material.Filled.Lock : Icons.Material.Filled.Visibility)">
+                @entry.Tool.ToolName · @OutcomeText(entry.Tool) · @((int)entry.Tool.Duration.TotalMilliseconds) ms
+            </MudChip>
+            <MudText Typo="Typo.caption" Class="muted ml-2">@Shorten(entry.Tool.ArgumentsJson)</MudText>
+        </div>,
+        ChatEntryKind.Notice => @<MudAlert Severity="Severity.Info" Dense="true" Class="mb-3">@entry.Text</MudAlert>,
+        _ => @<MudAlert Severity="Severity.Error" Dense="true" Class="mb-3">@entry.Text</MudAlert>
+    };
+
+    private static Color ToolColor(ToolStep step) => step.Outcome switch
+    {
+        ToolOutcome.Success => Color.Success,
+        ToolOutcome.ToolError => Color.Warning,
+        ToolOutcome.Denied or ToolOutcome.Skipped => Color.Default,
+        _ => Color.Error
+    };
+
+    private static string OutcomeText(ToolStep step) => step.Outcome switch
+    {
+        ToolOutcome.Success => "eseguito",
+        ToolOutcome.ToolError => "errore del tool",
+        ToolOutcome.Denied => "rifiutato",
+        ToolOutcome.Skipped => "saltato",
+        ToolOutcome.TimedOut => "tempo scaduto",
+        _ => "non disponibile"
+    };
+
+    private static string Shorten(string text) => text.Length <= 90 ? text : text[..90] + "…";
+
+    public async ValueTask DisposeAsync()
+    {
+        Vm.Changed -= OnViewModelChanged;
+        Session.Changed -= OnSessionChanged;
+        _dialog?.Close();
+        await _cts.CancelAsync();
+        _cts.Dispose();
+        if (_module is not null)
+        {
+            try { await _module.DisposeAsync(); }
+            catch (JSDisconnectedException) { }
+        }
+    }
+}

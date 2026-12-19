@@ -1,0 +1,127 @@
+@page "/calendario"
+@using System.Globalization
+@using Crm.Models
+@using Crm.Shared.Enums
+@inject CalendarViewModel Vm
+
+<PageTitle>Calendario interventi</PageTitle>
+
+<div class="d-flex align-center mb-3">
+    <MudText Typo="Typo.h5">Calendario interventi</MudText>
+    <MudSpacer />
+    <MudIconButton Icon="@Icons.Material.Filled.ChevronLeft" aria-label="Settimana precedente" OnClick="@(() => RunAsync(Vm.PreviousWeekAsync))" />
+    <MudText Class="mx-2">@WeekLabel</MudText>
+    <MudIconButton Icon="@Icons.Material.Filled.ChevronRight" aria-label="Settimana successiva" OnClick="@(() => RunAsync(Vm.NextWeekAsync))" />
+    <MudButton Class="ml-2" Variant="Variant.Outlined" OnClick="@(() => RunAsync(Vm.ThisWeekAsync))">Oggi</MudButton>
+    <MudButton Class="ml-2" Variant="Variant.Outlined" OnClick="@(() => RunAsync(Vm.LoadAsync))">Aggiorna</MudButton>
+</div>
+
+@if (Vm.Error is not null)
+{
+    <MudAlert Severity="Severity.Error">Non riesco a leggere gli interventi: @Vm.Error</MudAlert>
+}
+else if (Vm.Week is null)
+{
+    <MudProgressLinear Indeterminate="true" />
+}
+else
+{
+    <MudText Typo="Typo.caption" Class="muted mb-2">Orari in UTC. Il calendario è in sola lettura: per pianificare o spostare usa la chat.</MudText>
+    @if (Vm.IsTruncated)
+    {
+        <MudAlert Severity="Severity.Warning" Dense="true" Class="mb-2">Questa settimana ha più interventi di quelli mostrabili: il calendario è incompleto.</MudAlert>
+    }
+
+    <MudPaper Class="pa-2 mb-4" Style="overflow-x: auto;">
+        <table class="calendar">
+            <thead>
+                <tr>
+                    <th></th>
+                    @foreach (var day in Vm.Week.Days)
+                    {
+                        <th class="@(day == Vm.Today ? "today" : null)">@day.ToString("ddd d/M", Italian)</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Vm.Week.Rows)
+                {
+                    <tr>
+                        <th class="who">@row.Name</th>
+                        @for (var d = 0; d < row.Days.Count; d++)
+                        {
+                            <td class="@(Vm.Week.Days[d] == Vm.Today ? "today" : null)">
+                                @foreach (var item in row.Days[d])
+                                {
+                                    <MudTooltip Text="@Tip(item)">
+                                        <MudChip T="string" Size="Size.Small" Color="@StatusColor(item.Status)" Class="calendar-item">
+                                            @Time(item) @item.Customer
+                                        </MudChip>
+                                    </MudTooltip>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </MudPaper>
+
+    <MudPaper Class="pa-3">
+        <MudText Typo="Typo.subtitle1">Da assegnare (@Vm.UnassignedTotal)</MudText>
+        @if (Vm.Unassigned.Count == 0)
+        {
+            <MudText Class="muted">Nessun intervento in attesa di un tecnico.</MudText>
+        }
+        else
+        {
+            <MudSimpleTable Dense="true" Elevation="0">
+                <thead>
+                    <tr><th>N.</th><th>Cliente</th><th>Priorità</th><th>Competenza</th><th>Scade</th><th>Descrizione</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Vm.Unassigned)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>@item.Customer</td>
+                            <td>@item.Priority</td>
+                            <td>@item.RequiredSkill</td>
+                            <td>@item.ExpirationDate.UtcDateTime.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)</td>
+                            <td>@item.Description</td>
+                        </tr>
+                    }
+                </tbody>
+            </MudSimpleTable>
+            @if (Vm.UnassignedTotal > Vm.Unassigned.Count)
+            {
+                <MudText Typo="Typo.caption" Class="muted mt-1">Mostrati i primi @Vm.Unassigned.Count per scadenza.</MudText>
+            }
+        }
+    </MudPaper>
+}
+
+@code {
+    private static readonly CultureInfo Italian = CultureInfo.GetCultureInfo("it-IT");
+
+    private string WeekLabel =>
+        $"{Vm.WeekStart.ToString("d MMM", Italian)} – {Vm.WeekStart.AddDays(6).ToString("d MMM yyyy", Italian)}";
+
+    protected override Task OnInitializedAsync() => RunAsync(Vm.LoadAsync);
+
+    private async Task RunAsync(Func<CancellationToken, Task> action) => await action(CancellationToken.None);
+
+    private static string Time(InterventionListItemModel item) =>
+        item.ScheduledStart!.Value.UtcDateTime.ToString("HH:mm", CultureInfo.InvariantCulture);
+
+    private static string Tip(InterventionListItemModel item) =>
+        $"#{item.Id} · {item.Status} · {Time(item)}–{item.ScheduledEnd?.UtcDateTime.ToString("HH:mm", CultureInfo.InvariantCulture)} · {item.Site} · {item.Description}";
+
+    private static Color StatusColor(InterventionStatus status) => status switch
+    {
+        InterventionStatus.Planned => Color.Info,
+        InterventionStatus.InProgress => Color.Warning,
+        InterventionStatus.Completed => Color.Success,
+        _ => Color.Default
+    };
+}

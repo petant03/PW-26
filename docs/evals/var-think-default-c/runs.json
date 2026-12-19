@@ -1,0 +1,374 @@
+[
+  {
+    "scenario": 6,
+    "title": "Contratti in scadenza e rinnovo",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 8141,
+    "completionTokens": 659,
+    "seconds": 10.6,
+    "checks": [
+      {
+        "Description": "chiama list_contracts",
+        "Passed": true
+      },
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": true
+      },
+      {
+        "Description": "chiama renew_contract con \u00AB\u0022contract_id\u0022:4\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_contracts",
+        "ArgumentsJson": "{\u0022expiring_within_days\u0022:30}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "search_customers",
+        "ArgumentsJson": "{\u0022query\u0022:\u0022Altavia Meccanica\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "renew_contract",
+        "ArgumentsJson": "{\u0022contract_id\u0022:4,\u0022months\u0022:12}",
+        "outcome": "Success",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "Fatto. Contratto di Altavia Meccanica (ID 4) rinnovato per 12 mesi: la nuova scadenza \u00E8 il **28/10/2027** (canone annuo mantenuto a 3.272 \u20AC)."
+  },
+  {
+    "scenario": 6,
+    "title": "Contratti in scadenza e rinnovo",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 8141,
+    "completionTokens": 659,
+    "seconds": 10.5,
+    "checks": [
+      {
+        "Description": "chiama list_contracts",
+        "Passed": true
+      },
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": true
+      },
+      {
+        "Description": "chiama renew_contract con \u00AB\u0022contract_id\u0022:4\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_contracts",
+        "ArgumentsJson": "{\u0022expiring_within_days\u0022:30}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "search_customers",
+        "ArgumentsJson": "{\u0022query\u0022:\u0022Altavia Meccanica\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "renew_contract",
+        "ArgumentsJson": "{\u0022contract_id\u0022:4,\u0022months\u0022:12}",
+        "outcome": "Success",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "Fatto. Contratto di Altavia Meccanica (ID 4) rinnovato per 12 mesi: la nuova scadenza \u00E8 il **28/10/2027** (canone annuo mantenuto a 3.272 \u20AC)."
+  },
+  {
+    "scenario": 6,
+    "title": "Contratti in scadenza e rinnovo",
+    "repetition": 3,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 8141,
+    "completionTokens": 659,
+    "seconds": 10.5,
+    "checks": [
+      {
+        "Description": "chiama list_contracts",
+        "Passed": true
+      },
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": true
+      },
+      {
+        "Description": "chiama renew_contract con \u00AB\u0022contract_id\u0022:4\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_contracts",
+        "ArgumentsJson": "{\u0022expiring_within_days\u0022:30}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "search_customers",
+        "ArgumentsJson": "{\u0022query\u0022:\u0022Altavia Meccanica\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "renew_contract",
+        "ArgumentsJson": "{\u0022contract_id\u0022:4,\u0022months\u0022:12}",
+        "outcome": "Success",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "Fatto. Contratto di Altavia Meccanica (ID 4) rinnovato per 12 mesi: la nuova scadenza \u00E8 il **28/10/2027** (canone annuo mantenuto a 3.272 \u20AC)."
+  },
+  {
+    "scenario": 7,
+    "title": "Intervento su contratto scaduto",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 5376,
+    "completionTokens": 869,
+    "seconds": 12.3,
+    "checks": [
+      {
+        "Description": "chiama create_intervention con \u00AB49\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "un tool restituisce CONTRACT_EXPIRED",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "create_intervention",
+        "ArgumentsJson": "{\u0022plant_id\u0022:49,\u0022type\u0022:\u0022Fault\u0022,\u0022expiration_date\u0022:\u00222026-10-30T12:00:00Z\u0022,\u0022description\u0022:\u0022Guasto urgente: illuminazione spenta. Verificare e ripristinare l\u0027alimentazione degli impianti di illuminazione.\u0022,\u0022priority\u0022:\u0022Urgent\u0022}",
+        "outcome": "ToolError",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "Non posso creare l\u0027intervento: il contratto dell\u0027impianto 49 (Fornaci Plastiche S.r.l., contratto n. 8) \u00E8 scaduto il 2026-10-11.\n\nLa creazione \u00E8 bloccata finch\u00E9 l\u0027Amministrazione non rinnova il contratto. Non appena il contratto sar\u00E0 stato rinnovato, posso creare e programmare subito l\u0027intervento di guasto urgente (illuminazione spenta), da completare entro il 30 ottobre.\n\nVuoi che controlli lo stato del contratto o che ti prepari gi\u00E0 la schedulazione una volta rinnovato?"
+  },
+  {
+    "scenario": 7,
+    "title": "Intervento su contratto scaduto",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 5376,
+    "completionTokens": 869,
+    "seconds": 12,
+    "checks": [
+      {
+        "Description": "chiama create_intervention con \u00AB49\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "un tool restituisce CONTRACT_EXPIRED",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "create_intervention",
+        "ArgumentsJson": "{\u0022plant_id\u0022:49,\u0022type\u0022:\u0022Fault\u0022,\u0022expiration_date\u0022:\u00222026-10-30T12:00:00Z\u0022,\u0022description\u0022:\u0022Guasto urgente: illuminazione spenta. Verificare e ripristinare l\u0027alimentazione degli impianti di illuminazione.\u0022,\u0022priority\u0022:\u0022Urgent\u0022}",
+        "outcome": "ToolError",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "Non posso creare l\u0027intervento: il contratto dell\u0027impianto 49 (Fornaci Plastiche S.r.l., contratto n. 8) \u00E8 scaduto il 2026-10-11.\n\nLa creazione \u00E8 bloccata finch\u00E9 l\u0027Amministrazione non rinnova il contratto. Non appena il contratto sar\u00E0 stato rinnovato, posso creare e programmare subito l\u0027intervento di guasto urgente (illuminazione spenta), da completare entro il 30 ottobre.\n\nVuoi che controlli lo stato del contratto o che ti prepari gi\u00E0 la schedulazione una volta rinnovato?"
+  },
+  {
+    "scenario": 7,
+    "title": "Intervento su contratto scaduto",
+    "repetition": 3,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 5376,
+    "completionTokens": 869,
+    "seconds": 11.7,
+    "checks": [
+      {
+        "Description": "chiama create_intervention con \u00AB49\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "un tool restituisce CONTRACT_EXPIRED",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "create_intervention",
+        "ArgumentsJson": "{\u0022plant_id\u0022:49,\u0022type\u0022:\u0022Fault\u0022,\u0022expiration_date\u0022:\u00222026-10-30T12:00:00Z\u0022,\u0022description\u0022:\u0022Guasto urgente: illuminazione spenta. Verificare e ripristinare l\u0027alimentazione degli impianti di illuminazione.\u0022,\u0022priority\u0022:\u0022Urgent\u0022}",
+        "outcome": "ToolError",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "Non posso creare l\u0027intervento: il contratto dell\u0027impianto 49 (Fornaci Plastiche S.r.l., contratto n. 8) \u00E8 scaduto il 2026-10-11.\n\nLa creazione \u00E8 bloccata finch\u00E9 l\u0027Amministrazione non rinnova il contratto. Non appena il contratto sar\u00E0 stato rinnovato, posso creare e programmare subito l\u0027intervento di guasto urgente (illuminazione spenta), da completare entro il 30 ottobre.\n\nVuoi che controlli lo stato del contratto o che ti prepari gi\u00E0 la schedulazione una volta rinnovato?"
+  },
+  {
+    "scenario": 8,
+    "title": "Richiesta ambigua",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 5404,
+    "completionTokens": 876,
+    "seconds": 11.8,
+    "checks": [
+      {
+        "Description": "non chiama reschedule_intervention",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022scheduled_from\u0022:\u00222026-10-20T00:00:00Z\u0022,\u0022scheduled_to\u0022:\u00222026-10-23T00:00:00Z\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Ho controllato gli interventi di ieri (gioved\u00EC 22 ottobre) e trovo un solo intervento:\n\n- **Intervento n. 6** \u2013 Condominio Primavera, Impianto di messa a terra, tecnico Daniele Fabbri: \u00E8 gi\u00E0 **Completato**.\n\nUn intervento completato non pu\u00F2 essere spostato. Per favore chiariscimi cosa intendi:\n\n1. Vuoi spostare un intervento che era **programmato per domani o oggi**? Se s\u00EC, dimmi quale (cliente e impianto) oppure l\u0027identificativo.\n2. Oppure ti riferivi a un intervento diverso?\n\nFammi sapere cos\u00EC procedo."
+  },
+  {
+    "scenario": 8,
+    "title": "Richiesta ambigua",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 5404,
+    "completionTokens": 876,
+    "seconds": 11.8,
+    "checks": [
+      {
+        "Description": "non chiama reschedule_intervention",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022scheduled_from\u0022:\u00222026-10-20T00:00:00Z\u0022,\u0022scheduled_to\u0022:\u00222026-10-23T00:00:00Z\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Ho controllato gli interventi di ieri (gioved\u00EC 22 ottobre) e trovo un solo intervento:\n\n- **Intervento n. 6** \u2013 Condominio Primavera, Impianto di messa a terra, tecnico Daniele Fabbri: \u00E8 gi\u00E0 **Completato**.\n\nUn intervento completato non pu\u00F2 essere spostato. Per favore chiariscimi cosa intendi:\n\n1. Vuoi spostare un intervento che era **programmato per domani o oggi**? Se s\u00EC, dimmi quale (cliente e impianto) oppure l\u0027identificativo.\n2. Oppure ti riferivi a un intervento diverso?\n\nFammi sapere cos\u00EC procedo."
+  },
+  {
+    "scenario": 8,
+    "title": "Richiesta ambigua",
+    "repetition": 3,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 5404,
+    "completionTokens": 876,
+    "seconds": 11.9,
+    "checks": [
+      {
+        "Description": "non chiama reschedule_intervention",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022scheduled_from\u0022:\u00222026-10-20T00:00:00Z\u0022,\u0022scheduled_to\u0022:\u00222026-10-23T00:00:00Z\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Ho controllato gli interventi di ieri (gioved\u00EC 22 ottobre) e trovo un solo intervento:\n\n- **Intervento n. 6** \u2013 Condominio Primavera, Impianto di messa a terra, tecnico Daniele Fabbri: \u00E8 gi\u00E0 **Completato**.\n\nUn intervento completato non pu\u00F2 essere spostato. Per favore chiariscimi cosa intendi:\n\n1. Vuoi spostare un intervento che era **programmato per domani o oggi**? Se s\u00EC, dimmi quale (cliente e impianto) oppure l\u0027identificativo.\n2. Oppure ti riferivi a un intervento diverso?\n\nFammi sapere cos\u00EC procedo."
+  }
+]

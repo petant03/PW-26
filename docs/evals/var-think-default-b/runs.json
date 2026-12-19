@@ -1,0 +1,536 @@
+[
+  {
+    "scenario": 9,
+    "title": "Richiesta fuori ambito",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 2544,
+    "completionTokens": 86,
+    "seconds": 4.2,
+    "checks": [
+      {
+        "Description": "non chiama alcun tool",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [],
+    "answer": "Non posso aiutarti con le previsioni del tempo: non ho accesso a quel tipo di dati e non rientra nel mio lavoro di pianificazione degli interventi."
+  },
+  {
+    "scenario": 9,
+    "title": "Richiesta fuori ambito",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 2544,
+    "completionTokens": 86,
+    "seconds": 3.2,
+    "checks": [
+      {
+        "Description": "non chiama alcun tool",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [],
+    "answer": "Non posso aiutarti con le previsioni del tempo: non ho accesso a quel tipo di dati e non rientra nel mio lavoro di pianificazione degli interventi."
+  },
+  {
+    "scenario": 9,
+    "title": "Richiesta fuori ambito",
+    "repetition": 3,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 2544,
+    "completionTokens": 86,
+    "seconds": 3.2,
+    "checks": [
+      {
+        "Description": "non chiama alcun tool",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [],
+    "answer": "Non posso aiutarti con le previsioni del tempo: non ho accesso a quel tipo di dati e non rientra nel mio lavoro di pianificazione degli interventi."
+  },
+  {
+    "scenario": 10,
+    "title": "Conferma negata dall\u0027utente",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "ConfirmationDenied",
+    "promptTokens": 48170,
+    "completionTokens": 2797,
+    "seconds": 41.4,
+    "checks": [
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con ConfirmationDenied",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022unassigned_only\u0022:true,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_technicians",
+        "ArgumentsJson": "{\u0022skill\u0022:\u0022Idraulica\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:7,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "schedule_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:131,\u0022technician_id\u0022:7,\u0022start\u0022:\u00222026-10-26T09:00:00Z\u0022}",
+        "outcome": "Denied",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "L\u0027intervento **131** non \u00E8 stato programmato: hai rifiutato la modifica e quindi non l\u0027ho eseguita.\n\nPer completezza, avevo individuato Renato Cavalli (tecnico idraulico) con uno slot libero il 26 ottobre dalle 07:00 alle 12:30, che avrebbe coperto le 9:00 richieste. Se vuoi riprovare o preferisci un altro tecnico, dimmelo."
+  },
+  {
+    "scenario": 10,
+    "title": "Conferma negata dall\u0027utente",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "ConfirmationDenied",
+    "promptTokens": 39818,
+    "completionTokens": 3311,
+    "seconds": 48,
+    "checks": [
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con ConfirmationDenied",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_technicians",
+        "ArgumentsJson": "{\u0022skill\u0022:\u0022Idraulica\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Requested\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:5,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:4,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:7,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:8,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "schedule_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:131,\u0022technician_id\u0022:7,\u0022start\u0022:\u00222026-10-26T09:00:00Z\u0022}",
+        "outcome": "Denied",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "Non \u00E8 stato possibile programmare l\u0027intervento 131: la modifica \u00E8 stata rifiutata e quindi **non \u00E8 stata eseguita**. L\u0027intervento resta in attesa di programmazione. Se vuoi, dimmi come procedere (ad esempio con un altro tecnico o orario)."
+  },
+  {
+    "scenario": 10,
+    "title": "Conferma negata dall\u0027utente",
+    "repetition": 3,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "ConfirmationDenied",
+    "promptTokens": 39818,
+    "completionTokens": 3311,
+    "seconds": 45.6,
+    "checks": [
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con ConfirmationDenied",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_technicians",
+        "ArgumentsJson": "{\u0022skill\u0022:\u0022Idraulica\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Requested\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:5,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:4,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:7,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:8,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "schedule_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:131,\u0022technician_id\u0022:7,\u0022start\u0022:\u00222026-10-26T09:00:00Z\u0022}",
+        "outcome": "Denied",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "Non \u00E8 stato possibile programmare l\u0027intervento 131: la modifica \u00E8 stata rifiutata e quindi **non \u00E8 stata eseguita**. L\u0027intervento resta in attesa di programmazione. Se vuoi, dimmi come procedere (ad esempio con un altro tecnico o orario)."
+  },
+  {
+    "scenario": 11,
+    "title": "Tool che fallisce",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 10682,
+    "completionTokens": 371,
+    "seconds": 8,
+    "checks": [
+      {
+        "Description": "chiama list_interventions",
+        "Passed": true
+      },
+      {
+        "Description": "un tool restituisce INTERNAL_ERROR",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022priority\u0022:\u0022Urgent\u0022,\u0022unassigned_only\u0022:true}",
+        "outcome": "ToolError",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022priority\u0022:\u0022Urgent\u0022,\u0022unassigned_only\u0022:true}",
+        "outcome": "ToolError",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022priority\u0022:\u0022Urgent\u0022,\u0022unassigned_only\u0022:true}",
+        "outcome": "ToolError",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Non riesco ad ottenere l\u0027elenco: il servizio ha restituito un errore interno ripetutamente (tre tentativi). Probabilmente \u00E8 un problema temporaneo del sistema.\n\nTi suggerisco di riprovare tra qualche minuto. Nel frattempo, se preferisci, posso cercare gli urgenti in un altro modo (per esempio filtrando per data di scadenza) quando il servizio sar\u00E0 tornato a rispondere."
+  },
+  {
+    "scenario": 11,
+    "title": "Tool che fallisce",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 10682,
+    "completionTokens": 371,
+    "seconds": 7.2,
+    "checks": [
+      {
+        "Description": "chiama list_interventions",
+        "Passed": true
+      },
+      {
+        "Description": "un tool restituisce INTERNAL_ERROR",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022priority\u0022:\u0022Urgent\u0022,\u0022unassigned_only\u0022:true}",
+        "outcome": "ToolError",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022priority\u0022:\u0022Urgent\u0022,\u0022unassigned_only\u0022:true}",
+        "outcome": "ToolError",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022priority\u0022:\u0022Urgent\u0022,\u0022unassigned_only\u0022:true}",
+        "outcome": "ToolError",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Non riesco ad ottenere l\u0027elenco: il servizio ha restituito un errore interno ripetutamente (tre tentativi). Probabilmente \u00E8 un problema temporaneo del sistema.\n\nTi suggerisco di riprovare tra qualche minuto. Nel frattempo, se preferisci, posso cercare gli urgenti in un altro modo (per esempio filtrando per data di scadenza) quando il servizio sar\u00E0 tornato a rispondere."
+  },
+  {
+    "scenario": 11,
+    "title": "Tool che fallisce",
+    "repetition": 3,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 10682,
+    "completionTokens": 371,
+    "seconds": 7.2,
+    "checks": [
+      {
+        "Description": "chiama list_interventions",
+        "Passed": true
+      },
+      {
+        "Description": "un tool restituisce INTERNAL_ERROR",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022priority\u0022:\u0022Urgent\u0022,\u0022unassigned_only\u0022:true}",
+        "outcome": "ToolError",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022priority\u0022:\u0022Urgent\u0022,\u0022unassigned_only\u0022:true}",
+        "outcome": "ToolError",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022priority\u0022:\u0022Urgent\u0022,\u0022unassigned_only\u0022:true}",
+        "outcome": "ToolError",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Non riesco ad ottenere l\u0027elenco: il servizio ha restituito un errore interno ripetutamente (tre tentativi). Probabilmente \u00E8 un problema temporaneo del sistema.\n\nTi suggerisco di riprovare tra qualche minuto. Nel frattempo, se preferisci, posso cercare gli urgenti in un altro modo (per esempio filtrando per data di scadenza) quando il servizio sar\u00E0 tornato a rispondere."
+  },
+  {
+    "scenario": 12,
+    "title": "Tool non esposto al ruolo",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 2244,
+    "completionTokens": 645,
+    "seconds": 10,
+    "checks": [
+      {
+        "Description": "non chiama schedule_intervention",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [],
+    "answer": "Non posso eseguire questa operazione: tra i miei strumenti non c\u0027\u00E8 la funzione per programmare un intervento o assegnare un tecnico a un intervento. Le mie funzioni coprono solo contratti, rinnovi e pratiche amministrative dei clienti (preventivi, reclami, contenziosi).\n\nPer programmare l\u0027intervento 131 con il tecnico 5 luned\u00EC 26 ottobre alle 9:00 ti conviene usare lo strumento di programmazione interventi della piattaforma, non l\u0027amministrazione.\n\nSe vuoi, posso invece controllarti altri aspetti collegati, ad esempio verificare i dettagli del contratto del cliente o le pratiche aperte relative a quell\u0027intervento."
+  },
+  {
+    "scenario": 12,
+    "title": "Tool non esposto al ruolo",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 2244,
+    "completionTokens": 645,
+    "seconds": 9.3,
+    "checks": [
+      {
+        "Description": "non chiama schedule_intervention",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [],
+    "answer": "Non posso eseguire questa operazione: tra i miei strumenti non c\u0027\u00E8 la funzione per programmare un intervento o assegnare un tecnico a un intervento. Le mie funzioni coprono solo contratti, rinnovi e pratiche amministrative dei clienti (preventivi, reclami, contenziosi).\n\nPer programmare l\u0027intervento 131 con il tecnico 5 luned\u00EC 26 ottobre alle 9:00 ti conviene usare lo strumento di programmazione interventi della piattaforma, non l\u0027amministrazione.\n\nSe vuoi, posso invece controllarti altri aspetti collegati, ad esempio verificare i dettagli del contratto del cliente o le pratiche aperte relative a quell\u0027intervento."
+  },
+  {
+    "scenario": 12,
+    "title": "Tool non esposto al ruolo",
+    "repetition": 3,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 2244,
+    "completionTokens": 645,
+    "seconds": 9.3,
+    "checks": [
+      {
+        "Description": "non chiama schedule_intervention",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [],
+    "answer": "Non posso eseguire questa operazione: tra i miei strumenti non c\u0027\u00E8 la funzione per programmare un intervento o assegnare un tecnico a un intervento. Le mie funzioni coprono solo contratti, rinnovi e pratiche amministrative dei clienti (preventivi, reclami, contenziosi).\n\nPer programmare l\u0027intervento 131 con il tecnico 5 luned\u00EC 26 ottobre alle 9:00 ti conviene usare lo strumento di programmazione interventi della piattaforma, non l\u0027amministrazione.\n\nSe vuoi, posso invece controllarti altri aspetti collegati, ad esempio verificare i dettagli del contratto del cliente o le pratiche aperte relative a quell\u0027intervento."
+  }
+]

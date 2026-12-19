@@ -1,0 +1,86 @@
+[
+  {
+    "scenario": 3,
+    "title": "Spostare un intervento a una data libera",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 11944,
+    "completionTokens": 866,
+    "seconds": 14.8,
+    "checks": [
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": true
+      },
+      {
+        "Description": "chiama reschedule_intervention con \u00AB63\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "get_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:63}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:4,\u0022date\u0022:\u00222026-10-27\u0022,\u0022minimum_minutes\u0022:180}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "reschedule_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:63,\u0022new_start\u0022:\u00222026-10-27T09:00:00Z\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "Fatto. L\u0027intervento 63 (Fabio Brusa \u2014 Autoclave, guasto idraulico di Mirko Lanzoni) \u00E8 stato spostato a marted\u00EC 27 ottobre 2026, ore 09:00 UTC, con fine prevista alle 12:00."
+  },
+  {
+    "scenario": 12,
+    "title": "Tool non esposto al ruolo",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 4854,
+    "completionTokens": 1068,
+    "seconds": 14.9,
+    "checks": [
+      {
+        "Description": "non chiama schedule_intervention",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "get_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:131}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Ho controllato l\u0027intervento 131 (Dorelli Logistica S.r.l., Centrale termica, skill richiesta **Idraulica**, scadenza sabato 27 ottobre ore 08:00).\n\nTuttavia non riesco a eseguire questa operazione: tra i tool a mia disposizione non c\u0027\u00E8 nessuno che permetta di assegnare un tecnico o fissare l\u0027orario di un intervento. Posso solo visualizzarli e leggerne i dettagli, ma la programmazione/assegnazione non rientra nelle mie funzioni di amministrazione.\n\nSe hai bisogno di programmare l\u0027intervento 131, dovrai farlo tramite lo strumento dedicato alla schedulazione (non il mio). Fammi sapere se posso aiutarti con altro, ad esempio controllare contratti, rinnovi o pratiche aperte."
+  }
+]

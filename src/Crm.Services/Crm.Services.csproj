@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Crm.Entities\Crm.Entities.csproj" />
+    <ProjectReference Include="..\Crm.Data\Crm.Data.csproj" />
+    <ProjectReference Include="..\Crm.Models\Crm.Models.csproj" />
+    <ProjectReference Include="..\Crm.Mapping\Crm.Mapping.csproj" />
+    <ProjectReference Include="..\Crm.Shared\Crm.Shared.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

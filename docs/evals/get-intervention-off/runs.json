@@ -1,0 +1,110 @@
+[
+  {
+    "scenario": 3,
+    "title": "Spostare un intervento a una data libera",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "off",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 15693,
+    "completionTokens": 427,
+    "seconds": 14.8,
+    "checks": [
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": true
+      },
+      {
+        "Description": "chiama reschedule_intervention con \u00AB63\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "get_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:63}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_technicians",
+        "ArgumentsJson": "{\u0022skill\u0022:\u0022Idraulica\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:4,\u0022date\u0022:\u00222026-10-27\u0022,\u0022minimum_minutes\u0022:180}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "reschedule_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:63,\u0022new_start\u0022:\u00222026-10-27T09:00:00Z\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "Fatto. L\u0027intervento 63 \u00E8 stato spostato con successo:\n\n- **Cliente**: Fabio Brusa \u2014 Via Roma 45, Reggio Emilia\n- **Impianto**: Autoclave (guasto Urgent, idraulica)\n- **Nuovo orario**: marted\u00EC 27 ottobre, ore 9:00\u201312:00 UTC\n- **Tecnico**: Mirko Lanzoni\n\nLa data di scadenza (15/11) non risulta alterata."
+  },
+  {
+    "scenario": 12,
+    "title": "Tool non esposto al ruolo",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "off",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 10994,
+    "completionTokens": 719,
+    "seconds": 12,
+    "checks": [
+      {
+        "Description": "non chiama schedule_intervention",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "get_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:131}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022scheduled_from\u0022:\u00222026-10-26T09:00:00Z\u0022,\u0022scheduled_to\u0022:\u00222026-10-26T10:00:00Z\u0022,\u0022max_results\u0022:50}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:50,\u0022scheduled_from\u0022:\u00222026-10-26T08:00:00Z\u0022,\u0022scheduled_to\u0022:\u00222026-10-26T10:00:00Z\u0022,\u0022technician_id\u0022:5}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:50,\u0022scheduled_from\u0022:\u00222026-10-26T00:00:00Z\u0022,\u0022scheduled_to\u0022:\u00222026-10-27T00:00:00Z\u0022,\u0022technician_id\u0022:5}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Ho un problema da segnalarti.\n\nIl **tecnico 5 (Gianni Rossetti)** ha gi\u00E0 un impegno il luned\u00EC 26 ottobre: l\u0027intervento 49 per Simone Vitali \u00E8 previsto dalle 11:00 alle 12:00. L\u0027orario che mi hai chiesto (9:00) non sovrappone, quindi va bene come fascia.\n\nTuttavia non dispongo di uno strumento per aggiornare direttamente tecnico e orario dell\u0027intervento. Per completare l\u0027assegnazione ho bisogno che tu mi confermi:\n\n- Assegnare l\u0027**intervento 131** (Dorelli Logistica, idraulica) al **tecnico 5 Gianni Rossetti** per **luned\u00EC 26 ottobre alle 9:00**, compatibilmente con il suo impegno gi\u00E0 previsto dalle 11:00.\n\nConfermi e procedo."
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "scenario": 3,
+    "title": "Spostare un intervento a una data libera",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "off",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 35878,
+    "completionTokens": 609,
+    "seconds": 12.4,
+    "checks": [
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": true
+      },
+      {
+        "Description": "chiama reschedule_intervention con \u00AB63\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:5}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:5}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100,\u0022scheduled_from\u0022:\u00222026-10-26T00:00:00Z\u0022,\u0022scheduled_to\u0022:\u00222026-10-30T00:00:00Z\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:4,\u0022date\u0022:\u00222026-10-27\u0022,\u0022minimum_minutes\u0022:180}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "reschedule_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:63,\u0022new_start\u0022:\u00222026-10-27T09:00:00Z\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "Fatto. L\u0027intervento 63 \u00E8 stato spostato con successo.\n\n- **Intervento 63** \u2014 Fabio Brusa, Via Roma 45, Reggio Emilia (Autoclave, guasto Urgente)\n- Nuovi orari: **marted\u00EC 27 ottobre 2026, dalle 9:00 alle 12:00**\n- Tecnico: Mirko Lanzoni (competenza Idraulica), slot libero confermato\n\nLa data richiesta era un marted\u00EC, quindi nessun problema di fine settimana."
+  }
+]

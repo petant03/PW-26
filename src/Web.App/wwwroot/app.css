@@ -1,0 +1,88 @@
+#blazor-error-ui {
+    color-scheme: light only;
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
+}
+
+.chat-markdown table {
+    border-collapse: collapse;
+    margin: 0.5rem 0;
+    font-size: 0.85rem;
+}
+
+.chat-markdown th, .chat-markdown td {
+    border: 1px solid var(--mud-palette-lines-default);
+    padding: 2px 8px;
+    text-align: left;
+}
+
+.chat-markdown p:first-child { margin-top: 0; }
+.chat-markdown p:last-child { margin-bottom: 0; }
+
+.muted { color: var(--mud-palette-text-secondary); }
+
+.log-block {
+    margin: 2px 0 8px;
+    padding: 6px 8px;
+    max-height: 260px;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.8rem;
+    background: rgba(127, 127, 127, 0.1);
+    border-radius: 4px;
+}
+
+table.calendar {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+table.calendar th, table.calendar td {
+    border: 1px solid rgba(127, 127, 127, 0.25);
+    padding: 4px;
+    vertical-align: top;
+    font-size: 0.8rem;
+}
+
+table.calendar th.who {
+    width: 130px;
+    text-align: left;
+}
+
+table.calendar .today {
+    background: rgba(63, 81, 181, 0.08);
+}
+
+.calendar-item {
+    display: flex;
+    max-width: 100%;
+    margin: 2px 0;
+}
+
+table.calendar .mud-tooltip-root {
+    display: block;
+    max-width: 100%;
+}
+
+.calendar-item .mud-chip-content {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

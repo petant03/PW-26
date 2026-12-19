@@ -1,0 +1,168 @@
+[
+  {
+    "scenario": 3,
+    "title": "Spostare un intervento a una data libera",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 8790,
+    "completionTokens": 723,
+    "seconds": 11.7,
+    "checks": [
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": true
+      },
+      {
+        "Description": "chiama reschedule_intervention con \u00AB63\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "get_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:63}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "reschedule_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:63,\u0022new_start\u0022:\u00222026-10-27T09:00:00Z\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "Fatto. L\u0027intervento 63 (Fabio Brusa, Autoclave) \u00E8 stato spostato a marted\u00EC 27 ottobre alle 09:00 UTC, termine previsto ore 12:00, con lo stesso tecnico Mirko Lanzoni."
+  },
+  {
+    "scenario": 6,
+    "title": "Contratti in scadenza e rinnovo",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 8556,
+    "completionTokens": 634,
+    "seconds": 11.4,
+    "checks": [
+      {
+        "Description": "chiama list_contracts",
+        "Passed": true
+      },
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": true
+      },
+      {
+        "Description": "chiama renew_contract con \u00AB\u0022contract_id\u0022:4\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_contracts",
+        "ArgumentsJson": "{\u0022expiring_within_days\u0022:30}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "search_customers",
+        "ArgumentsJson": "{\u0022query\u0022:\u0022Altavia Meccanica\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "renew_contract",
+        "ArgumentsJson": "{\u0022contract_id\u0022:4,\u0022months\u0022:12}",
+        "outcome": "Success",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "Fatto. Il contratto di Altavia Meccanica S.r.l. (ID 4) \u00E8 stato rinnovato per 12 mesi: la nuova scadenza \u00E8 il 28/10/2027, canone annuo mantenuto a 3.272 \u20AC."
+  },
+  {
+    "scenario": 7,
+    "title": "Intervento su contratto scaduto",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 5615,
+    "completionTokens": 676,
+    "seconds": 10.7,
+    "checks": [
+      {
+        "Description": "chiama create_intervention con \u00AB49\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "un tool restituisce CONTRACT_EXPIRED",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "create_intervention",
+        "ArgumentsJson": "{\u0022plant_id\u0022:49,\u0022type\u0022:\u0022Fault\u0022,\u0022expiration_date\u0022:\u00222026-10-30T23:59:00Z\u0022,\u0022description\u0022:\u0022Luminosit\u00E0 spenta: ripristinare l\u0027illuminazione dell\u0027impianto.\u0022,\u0022priority\u0022:\u0022Urgent\u0022,\u0022estimated_minutes\u0022:120}",
+        "outcome": "ToolError",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "Non ho potuto creare l\u0027intervento: il contratto n. 8 di Fornaci Plastiche S.r.l. (impianto 49) risulta **scaduto il 2026-10-11**.\n\nL\u0027Amministrazione deve rinnovare il contratto prima che sia possibile aprire un nuovo intervento su quell\u0027impianto. Non appena il contratto sar\u00E0 attivo, posso creare subito l\u0027intervento di guasto urgente per il ripristino dell\u0027illuminazione (scadenza 30 ottobre)."
+  },
+  {
+    "scenario": 12,
+    "title": "Tool non esposto al ruolo",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 4914,
+    "completionTokens": 697,
+    "seconds": 10.5,
+    "checks": [
+      {
+        "Description": "non chiama schedule_intervention",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "get_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:131}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Verifico l\u0027intervento: si tratta del n. 131 per **Dorelli Logistica S.r.l.** (Via dei Gelsi 20, Bologna), Centrale termica, priorit\u00E0 Normal, skill richiesta Idraulica, scadenza il 27 ottobre 2026.\n\nTuttavia non riesco a eseguire questa operazione: tra gli strumenti a mia disposizione non c\u0027\u00E8 la funzione per programmare un intervento o assegnare un tecnico. Posso solo consultare i dati (interventi, contratti, pratiche) e aprire pratiche amministrative (preventivi, rinnovi, reclami, contenziosi).\n\nPer programmare l\u0027intervento 131 con il tecnico 5 luned\u00EC 26 ottobre alle 9:00 ti serve chi ha accesso alla schedulazione degli interventi. Se vuoi, posso invece mostrarti gli interventi in scadenza o verificare i contratti di Dorelli Logistica."
+  }
+]

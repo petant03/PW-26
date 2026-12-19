@@ -1,0 +1,119 @@
+@page "/log"
+@inject AgentLogStore Store
+@inject SessionState Session
+
+<PageTitle>Log dell'agente</PageTitle>
+
+<div class="d-flex align-center mb-3">
+    <MudText Typo="Typo.h5">Log dell'agente</MudText>
+    <MudSpacer />
+    <MudSwitch T="bool" Value="_onlyThisSession" ValueChanged="OnFilterChanged" Label="Solo questa conversazione" Color="Color.Primary" />
+    <MudButton Class="ml-2" Variant="Variant.Outlined" OnClick="LoadAsync">Aggiorna</MudButton>
+</div>
+
+@if (_error is not null)
+{
+    <MudAlert Severity="Severity.Error">Non riesco a leggere i log: @_error</MudAlert>
+}
+else if (_runs is null)
+{
+    <MudProgressLinear Indeterminate="true" />
+}
+else if (_runs.Count == 0)
+{
+    <MudText Class="muted">Nessuna richiesta registrata.</MudText>
+}
+else
+{
+    <MudExpansionPanels MultiExpansion="true" Dense="true">
+        @foreach (var run in _runs)
+        {
+            <MudExpansionPanel>
+                <TitleContent>
+                    <div class="d-flex align-center">
+                        <MudChip T="string" Size="Size.Small" Color="@OutcomeColor(run.Run.Outcome)">@run.Run.Outcome</MudChip>
+                        <MudText Class="ml-2" Style="min-width: 0; flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">@run.Run.Content</MudText>
+                        <MudText Typo="Typo.caption" Class="muted ml-3" Style="flex: 0 1 auto; text-align: right;">
+                            @run.Run.Role · @run.ToolCalls tool@(run.NeededConfirmation ? " · con conferma" : "") ·
+                            @run.Run.PromptTokens / @run.Run.CompletionTokens token · @Seconds(run.Run.DurationMs) s ·
+                            @run.Run.TimestampUtc.UtcDateTime.ToString("dd/MM HH:mm:ss")
+                        </MudText>
+                    </div>
+                </TitleContent>
+                <ChildContent>
+                    @if (run.Run.Reasoning is { Length: > 0 } error)
+                    {
+                        <MudAlert Severity="Severity.Warning" Dense="true" Class="mb-2">@error</MudAlert>
+                    }
+                    @foreach (var step in run.Steps)
+                    {
+                        <MudPaper Outlined="true" Elevation="0" Class="pa-2 mb-2">
+                            @if (step.Kind == LogKinds.Tool)
+                            {
+                                <MudText Typo="Typo.subtitle2">
+                                    @(step.NeededConfirmation ? "🔒 " : "")@step.Name · @step.Outcome · @step.DurationMs ms
+                                </MudText>
+                                <MudText Typo="Typo.caption" Class="muted">Parametri</MudText>
+                                <pre class="log-block">@step.Arguments</pre>
+                                <MudText Typo="Typo.caption" Class="muted">Risultato</MudText>
+                                <pre class="log-block">@step.Content</pre>
+                            }
+                            else
+                            {
+                                <MudText Typo="Typo.subtitle2">
+                                    Modello · passo @step.Iteration · @step.Outcome · @step.PromptTokens / @step.CompletionTokens token · @Seconds(step.DurationMs) s
+                                </MudText>
+                                @if (!string.IsNullOrWhiteSpace(step.Content))
+                                {
+                                    <pre class="log-block">@step.Content</pre>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(step.Reasoning))
+                                {
+                                    <MudText Typo="Typo.caption" Class="muted">Ragionamento</MudText>
+                                    <pre class="log-block">@step.Reasoning</pre>
+                                }
+                            }
+                        </MudPaper>
+                    }
+                </ChildContent>
+            </MudExpansionPanel>
+        }
+    </MudExpansionPanels>
+}
+
+@code {
+    private IReadOnlyList<LogRun>? _runs;
+    private string? _error;
+    private bool _onlyThisSession;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private Task OnFilterChanged(bool value)
+    {
+        _onlyThisSession = value;
+        return LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _error = null;
+        try
+        {
+            _runs = LogRun.Group(await Store.ReadAsync(_onlyThisSession ? Session.SessionId : null));
+        }
+        catch (Exception ex) when (ex is Microsoft.Data.Sqlite.SqliteException or InvalidOperationException)
+        {
+            _error = ex.Message;
+        }
+    }
+
+    private static string Seconds(int ms) => (ms / 1000.0).ToString("0.0");
+
+    private static Color OutcomeColor(string outcome) => outcome switch
+    {
+        nameof(StopReason.Completed) => Color.Success,
+        nameof(StopReason.ConfirmationDenied) => Color.Default,
+        nameof(StopReason.IterationLimit) => Color.Warning,
+        _ => Color.Error
+    };
+}

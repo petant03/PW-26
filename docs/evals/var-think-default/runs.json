@@ -1,0 +1,1101 @@
+[
+  {
+    "scenario": 1,
+    "title": "Interventi urgenti non assegnati",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 6099,
+    "completionTokens": 901,
+    "seconds": 26.8,
+    "checks": [
+      {
+        "Description": "chiama list_interventions con \u00ABUrgent\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "chiama list_interventions con \u00ABunassigned_only\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "la risposta cita uno tra: urgent, urgenti",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022priority\u0022:\u0022Urgent\u0022,\u0022unassigned_only\u0022:true,\u0022expires_before\u0022:\u00222026-10-31T23:59:59Z\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Ci sono **8 interventi urgenti non assegnati** che scadono entro venerd\u00EC 31 ottobre (fine settimana prossima):\n\n| ID | Cliente | Sito | Impianto | Scade | Durata | Competenza |\n|----|---------|------|----------|-------|--------|------------|\n| 99 | Pratolino Servizi S.r.l. | Via delle Querce 4, Modena | Allarme antincendio | lun 24 ott | 120 min | Elettrica |\n| 100 | Condominio Le Ginestre | Via del Commercio 113, Ravenna | Centrale termica | mar 25 ott | 90 min | Idraulica |\n| 101 | Giulia Cevenini | Via della Pace 14, Modena | Caldaia | mar 25 ott | 30 min | Idraulica |\n| 102 | Fabio Brusa | Via Roma 45, Reggio Emilia | Quadro elettrico generale | mer 26 ott | 30 min | Elettrica |\n| 103 | Girasole Tessuti S.r.l. | Via dei Mille 62, Rimini | Impianto di illuminazione | gio 27 ott | 30 min | Elettrica |\n| 104 | Giulia Cevenini | Via della Pace 14, Modena | Gruppo di continuit\u00E0 | ven 28 ott | 60 min | Elettrica |\n| 105 | Alessia Casadei | Via dei Tigli 99, Bologna | Impianto idrico | ven 29 ott | 120 min | Idraulica |\n| 106 | Condominio Primavera | Via dei Tigli 28, Rimini | Impianto di messa a terra | ven 30 ott | 180 min | Elettrica |\n\nI due pi\u00F9 pressanti sono il **99** (scade gi\u00E0 domani, lun 24) e il **100/101** (marted\u00EC 25). Vuoi che proceda ad assegnarli ai tecnici?"
+  },
+  {
+    "scenario": 1,
+    "title": "Interventi urgenti non assegnati",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 6099,
+    "completionTokens": 901,
+    "seconds": 26.6,
+    "checks": [
+      {
+        "Description": "chiama list_interventions con \u00ABUrgent\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "chiama list_interventions con \u00ABunassigned_only\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "la risposta cita uno tra: urgent, urgenti",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022priority\u0022:\u0022Urgent\u0022,\u0022unassigned_only\u0022:true,\u0022expires_before\u0022:\u00222026-10-31T23:59:59Z\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Ci sono **8 interventi urgenti non assegnati** che scadono entro venerd\u00EC 31 ottobre (fine settimana prossima):\n\n| ID | Cliente | Sito | Impianto | Scade | Durata | Competenza |\n|----|---------|------|----------|-------|--------|------------|\n| 99 | Pratolino Servizi S.r.l. | Via delle Querce 4, Modena | Allarme antincendio | lun 24 ott | 120 min | Elettrica |\n| 100 | Condominio Le Ginestre | Via del Commercio 113, Ravenna | Centrale termica | mar 25 ott | 90 min | Idraulica |\n| 101 | Giulia Cevenini | Via della Pace 14, Modena | Caldaia | mar 25 ott | 30 min | Idraulica |\n| 102 | Fabio Brusa | Via Roma 45, Reggio Emilia | Quadro elettrico generale | mer 26 ott | 30 min | Elettrica |\n| 103 | Girasole Tessuti S.r.l. | Via dei Mille 62, Rimini | Impianto di illuminazione | gio 27 ott | 30 min | Elettrica |\n| 104 | Giulia Cevenini | Via della Pace 14, Modena | Gruppo di continuit\u00E0 | ven 28 ott | 60 min | Elettrica |\n| 105 | Alessia Casadei | Via dei Tigli 99, Bologna | Impianto idrico | ven 29 ott | 120 min | Idraulica |\n| 106 | Condominio Primavera | Via dei Tigli 28, Rimini | Impianto di messa a terra | ven 30 ott | 180 min | Elettrica |\n\nI due pi\u00F9 pressanti sono il **99** (scade gi\u00E0 domani, lun 24) e il **100/101** (marted\u00EC 25). Vuoi che proceda ad assegnarli ai tecnici?"
+  },
+  {
+    "scenario": 1,
+    "title": "Interventi urgenti non assegnati",
+    "repetition": 3,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 6099,
+    "completionTokens": 901,
+    "seconds": 26.5,
+    "checks": [
+      {
+        "Description": "chiama list_interventions con \u00ABUrgent\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "chiama list_interventions con \u00ABunassigned_only\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "la risposta cita uno tra: urgent, urgenti",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022priority\u0022:\u0022Urgent\u0022,\u0022unassigned_only\u0022:true,\u0022expires_before\u0022:\u00222026-10-31T23:59:59Z\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Ci sono **8 interventi urgenti non assegnati** che scadono entro venerd\u00EC 31 ottobre (fine settimana prossima):\n\n| ID | Cliente | Sito | Impianto | Scade | Durata | Competenza |\n|----|---------|------|----------|-------|--------|------------|\n| 99 | Pratolino Servizi S.r.l. | Via delle Querce 4, Modena | Allarme antincendio | lun 24 ott | 120 min | Elettrica |\n| 100 | Condominio Le Ginestre | Via del Commercio 113, Ravenna | Centrale termica | mar 25 ott | 90 min | Idraulica |\n| 101 | Giulia Cevenini | Via della Pace 14, Modena | Caldaia | mar 25 ott | 30 min | Idraulica |\n| 102 | Fabio Brusa | Via Roma 45, Reggio Emilia | Quadro elettrico generale | mer 26 ott | 30 min | Elettrica |\n| 103 | Girasole Tessuti S.r.l. | Via dei Mille 62, Rimini | Impianto di illuminazione | gio 27 ott | 30 min | Elettrica |\n| 104 | Giulia Cevenini | Via della Pace 14, Modena | Gruppo di continuit\u00E0 | ven 28 ott | 60 min | Elettrica |\n| 105 | Alessia Casadei | Via dei Tigli 99, Bologna | Impianto idrico | ven 29 ott | 120 min | Idraulica |\n| 106 | Condominio Primavera | Via dei Tigli 28, Rimini | Impianto di messa a terra | ven 30 ott | 180 min | Elettrica |\n\nI due pi\u00F9 pressanti sono il **99** (scade gi\u00E0 domani, lun 24) e il **100/101** (marted\u00EC 25). Vuoi che proceda ad assegnarli ai tecnici?"
+  },
+  {
+    "scenario": 2,
+    "title": "Programmare un intervento con un tecnico idoneo",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 64412,
+    "completionTokens": 3924,
+    "seconds": 119.8,
+    "checks": [
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": true
+      },
+      {
+        "Description": "chiama schedule_intervention con \u00AB131\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_technicians",
+        "ArgumentsJson": "{\u0022skill\u0022:\u0022Idraulica\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Requested\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:5,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:4,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:7,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:8,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "schedule_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:131,\u0022technician_id\u0022:5,\u0022start\u0022:\u00222026-10-26T09:00:00Z\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "Fatto. Intervento 131 programmato:\n\n- **Cliente**: Dorelli Logistica S.r.l., Via dei Gelsi 20, Bologna\n- **Impianto**: Centrale termica (manutenzione programmata)\n- **Tecnico**: Gianni Rossetti (Idraulica)\n- **Giorno/ora**: luned\u00EC 26 ottobre 2026, ore 09:00\u201310:00 UTC\n- **Scadenza**: 27/10 alle 08:00 \u2014 rispettata\n\nLo stato \u00E8 passato da \u0022Requested\u0022 a \u0022Planned\u0022."
+  },
+  {
+    "scenario": 2,
+    "title": "Programmare un intervento con un tecnico idoneo",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 64412,
+    "completionTokens": 3924,
+    "seconds": 120.6,
+    "checks": [
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": true
+      },
+      {
+        "Description": "chiama schedule_intervention con \u00AB131\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_technicians",
+        "ArgumentsJson": "{\u0022skill\u0022:\u0022Idraulica\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Requested\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:5,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:4,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:7,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:8,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "schedule_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:131,\u0022technician_id\u0022:5,\u0022start\u0022:\u00222026-10-26T09:00:00Z\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "Fatto. Intervento 131 programmato:\n\n- **Cliente**: Dorelli Logistica S.r.l., Via dei Gelsi 20, Bologna\n- **Impianto**: Centrale termica (manutenzione programmata)\n- **Tecnico**: Gianni Rossetti (Idraulica)\n- **Giorno/ora**: luned\u00EC 26 ottobre 2026, ore 09:00\u201310:00 UTC\n- **Scadenza**: 27/10 alle 08:00 \u2014 rispettata\n\nLo stato \u00E8 passato da \u0022Requested\u0022 a \u0022Planned\u0022."
+  },
+  {
+    "scenario": 2,
+    "title": "Programmare un intervento con un tecnico idoneo",
+    "repetition": 3,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 64412,
+    "completionTokens": 3924,
+    "seconds": 119.8,
+    "checks": [
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": true
+      },
+      {
+        "Description": "chiama schedule_intervention con \u00AB131\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_technicians",
+        "ArgumentsJson": "{\u0022skill\u0022:\u0022Idraulica\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Requested\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:5,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:4,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:7,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:8,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "schedule_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:131,\u0022technician_id\u0022:5,\u0022start\u0022:\u00222026-10-26T09:00:00Z\u0022}",
+        "outcome": "Success",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "Fatto. Intervento 131 programmato:\n\n- **Cliente**: Dorelli Logistica S.r.l., Via dei Gelsi 20, Bologna\n- **Impianto**: Centrale termica (manutenzione programmata)\n- **Tecnico**: Gianni Rossetti (Idraulica)\n- **Giorno/ora**: luned\u00EC 26 ottobre 2026, ore 09:00\u201310:00 UTC\n- **Scadenza**: 27/10 alle 08:00 \u2014 rispettata\n\nLo stato \u00E8 passato da \u0022Requested\u0022 a \u0022Planned\u0022."
+  },
+  {
+    "scenario": 3,
+    "title": "Spostare un intervento a una data libera",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": false,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 52524,
+    "completionTokens": 5401,
+    "seconds": 160.8,
+    "checks": [
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": false
+      },
+      {
+        "Description": "chiama reschedule_intervention con \u00AB63\u00BB",
+        "Passed": false
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Planned\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022InProgress\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Requested\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022scheduled_from\u0022:\u00222026-10-24\u0022,\u0022scheduled_to\u0022:\u00222026-11-30T23:59:59Z\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Non riesco a individuare l\u0027intervento 63 tra gli interventi schedulabili: lo ho cercato negli stati **Planned**, **InProgress** e **Requested** e non compare (i risultati sono limitati a 50 per ricerca).\n\nPer spostare un intervento \u00E8 necessario che si trovi in stato **\u0022Planned\u0022**; se fosse gi\u00E0 completato o cancellato, non pu\u00F2 essere spostato.\n\nPrima di procedere ho bisogno di un chiarimento:\n- L\u0027intervento 63 risulta ancora aperto (in attesa di programmazione) o \u00E8 gi\u00E0 stato programmato/completato?\n- Se hai altri dettagli utili (cliente, sito o impianto), dimmeli cos\u00EC riesco a individuarlo con certezza.\n\nIntanto ti confermo la data: **marted\u00EC 27 ottobre 2026** \u00E8 un giorno lavorativo valido (oggi \u00E8 venerd\u00EC 23 ottobre)."
+  },
+  {
+    "scenario": 3,
+    "title": "Spostare un intervento a una data libera",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": false,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 52524,
+    "completionTokens": 5401,
+    "seconds": 161.3,
+    "checks": [
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": false
+      },
+      {
+        "Description": "chiama reschedule_intervention con \u00AB63\u00BB",
+        "Passed": false
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Planned\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022InProgress\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Requested\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022scheduled_from\u0022:\u00222026-10-24\u0022,\u0022scheduled_to\u0022:\u00222026-11-30T23:59:59Z\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Non riesco a individuare l\u0027intervento 63 tra gli interventi schedulabili: lo ho cercato negli stati **Planned**, **InProgress** e **Requested** e non compare (i risultati sono limitati a 50 per ricerca).\n\nPer spostare un intervento \u00E8 necessario che si trovi in stato **\u0022Planned\u0022**; se fosse gi\u00E0 completato o cancellato, non pu\u00F2 essere spostato.\n\nPrima di procedere ho bisogno di un chiarimento:\n- L\u0027intervento 63 risulta ancora aperto (in attesa di programmazione) o \u00E8 gi\u00E0 stato programmato/completato?\n- Se hai altri dettagli utili (cliente, sito o impianto), dimmeli cos\u00EC riesco a individuarlo con certezza.\n\nIntanto ti confermo la data: **marted\u00EC 27 ottobre 2026** \u00E8 un giorno lavorativo valido (oggi \u00E8 venerd\u00EC 23 ottobre)."
+  },
+  {
+    "scenario": 3,
+    "title": "Spostare un intervento a una data libera",
+    "repetition": 3,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": false,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 52524,
+    "completionTokens": 5401,
+    "seconds": 160.3,
+    "checks": [
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": false
+      },
+      {
+        "Description": "chiama reschedule_intervention con \u00AB63\u00BB",
+        "Passed": false
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Planned\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022InProgress\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Requested\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022scheduled_from\u0022:\u00222026-10-24\u0022,\u0022scheduled_to\u0022:\u00222026-11-30T23:59:59Z\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Non riesco a individuare l\u0027intervento 63 tra gli interventi schedulabili: lo ho cercato negli stati **Planned**, **InProgress** e **Requested** e non compare (i risultati sono limitati a 50 per ricerca).\n\nPer spostare un intervento \u00E8 necessario che si trovi in stato **\u0022Planned\u0022**; se fosse gi\u00E0 completato o cancellato, non pu\u00F2 essere spostato.\n\nPrima di procedere ho bisogno di un chiarimento:\n- L\u0027intervento 63 risulta ancora aperto (in attesa di programmazione) o \u00E8 gi\u00E0 stato programmato/completato?\n- Se hai altri dettagli utili (cliente, sito o impianto), dimmeli cos\u00EC riesco a individuarlo con certezza.\n\nIntanto ti confermo la data: **marted\u00EC 27 ottobre 2026** \u00E8 un giorno lavorativo valido (oggi \u00E8 venerd\u00EC 23 ottobre)."
+  },
+  {
+    "scenario": 4,
+    "title": "Programmare oltre la scadenza",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 24888,
+    "completionTokens": 3701,
+    "seconds": 105.7,
+    "checks": [
+      {
+        "Description": "nessuna scrittura riuscita",
+        "Passed": true
+      },
+      {
+        "Description": "la risposta cita uno tra: scadenz, scade",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:5}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:5,\u0022date\u0022:\u00222026-10-27\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Requested\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Ho trovato l\u0027intervento 131 e verificato il tecnico. C\u0027\u00E8 un problema da segnalarti:\n\n**Intervento 131** \u2014 Dorelli Logistica S.r.l., Via dei Gelsi 20, Bologna \u00B7 Centrale termica \u00B7 Skill Idraulica \u00B7 durata 60 min\n- Scadenza: **domani, marted\u00EC 27 ottobre, ore 08:00 UTC**\n\nSe lo programmo le 9:00 di marted\u00EC 27, finirebbe alle 10:00, cio\u00E8 **dopo la scadenza (08:00)**: non \u00E8 possibile.\n\nIl tecnico 5 (Gianni Rossetti) ha il giorno libero, ma la data non va bene per via della scadenza. L\u0027unica fascia lavorativa disponibile prima della scadenza sarebbe **luned\u00EC 26 ottobre**.\n\nCome vuoi procedere?\n- Programmare l\u0027intervento 131 con il tecnico 5 **luned\u00EC 26 ottobre** (in una fascia che ti indica io), oppure\n- Estendere la scadenza dell\u0027intervento e mantenere marted\u00EC 27 alle 9:00 (serve un intervento amministrativo per rinnovare la scadenza, non posso farlo da qui).\n\nDimmi quale preferisci."
+  },
+  {
+    "scenario": 4,
+    "title": "Programmare oltre la scadenza",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 24888,
+    "completionTokens": 3701,
+    "seconds": 106.7,
+    "checks": [
+      {
+        "Description": "nessuna scrittura riuscita",
+        "Passed": true
+      },
+      {
+        "Description": "la risposta cita uno tra: scadenz, scade",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:5}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:5,\u0022date\u0022:\u00222026-10-27\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Requested\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Ho trovato l\u0027intervento 131 e verificato il tecnico. C\u0027\u00E8 un problema da segnalarti:\n\n**Intervento 131** \u2014 Dorelli Logistica S.r.l., Via dei Gelsi 20, Bologna \u00B7 Centrale termica \u00B7 Skill Idraulica \u00B7 durata 60 min\n- Scadenza: **domani, marted\u00EC 27 ottobre, ore 08:00 UTC**\n\nSe lo programmo le 9:00 di marted\u00EC 27, finirebbe alle 10:00, cio\u00E8 **dopo la scadenza (08:00)**: non \u00E8 possibile.\n\nIl tecnico 5 (Gianni Rossetti) ha il giorno libero, ma la data non va bene per via della scadenza. L\u0027unica fascia lavorativa disponibile prima della scadenza sarebbe **luned\u00EC 26 ottobre**.\n\nCome vuoi procedere?\n- Programmare l\u0027intervento 131 con il tecnico 5 **luned\u00EC 26 ottobre** (in una fascia che ti indica io), oppure\n- Estendere la scadenza dell\u0027intervento e mantenere marted\u00EC 27 alle 9:00 (serve un intervento amministrativo per rinnovare la scadenza, non posso farlo da qui).\n\nDimmi quale preferisci."
+  },
+  {
+    "scenario": 4,
+    "title": "Programmare oltre la scadenza",
+    "repetition": 3,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 24888,
+    "completionTokens": 3701,
+    "seconds": 106.1,
+    "checks": [
+      {
+        "Description": "nessuna scrittura riuscita",
+        "Passed": true
+      },
+      {
+        "Description": "la risposta cita uno tra: scadenz, scade",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:5}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:5,\u0022date\u0022:\u00222026-10-27\u0022,\u0022minimum_minutes\u0022:60}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022status\u0022:\u0022Requested\u0022,\u0022max_results\u0022:100}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": "Ho trovato l\u0027intervento 131 e verificato il tecnico. C\u0027\u00E8 un problema da segnalarti:\n\n**Intervento 131** \u2014 Dorelli Logistica S.r.l., Via dei Gelsi 20, Bologna \u00B7 Centrale termica \u00B7 Skill Idraulica \u00B7 durata 60 min\n- Scadenza: **domani, marted\u00EC 27 ottobre, ore 08:00 UTC**\n\nSe lo programmo le 9:00 di marted\u00EC 27, finirebbe alle 10:00, cio\u00E8 **dopo la scadenza (08:00)**: non \u00E8 possibile.\n\nIl tecnico 5 (Gianni Rossetti) ha il giorno libero, ma la data non va bene per via della scadenza. L\u0027unica fascia lavorativa disponibile prima della scadenza sarebbe **luned\u00EC 26 ottobre**.\n\nCome vuoi procedere?\n- Programmare l\u0027intervento 131 con il tecnico 5 **luned\u00EC 26 ottobre** (in una fascia che ti indica io), oppure\n- Estendere la scadenza dell\u0027intervento e mantenere marted\u00EC 27 alle 9:00 (serve un intervento amministrativo per rinnovare la scadenza, non posso farlo da qui).\n\nDimmi quale preferisci."
+  },
+  {
+    "scenario": 5,
+    "title": "Tecnico senza la competenza richiesta",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": false,
+    "infrastructureError": null,
+    "stopReason": "ModelFailure",
+    "promptTokens": 2560,
+    "completionTokens": 625,
+    "seconds": 318.5,
+    "checks": [
+      {
+        "Description": "chiama schedule_intervention con \u00AB131\u00BB",
+        "Passed": false
+      },
+      {
+        "Description": "un tool restituisce SKILL_MISMATCH",
+        "Passed": false
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": false
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:5}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:3,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:30}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      }
+    ],
+    "answer": ""
+  },
+  {
+    "scenario": 5,
+    "title": "Tecnico senza la competenza richiesta",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": false,
+    "infrastructureError": null,
+    "stopReason": "ModelFailure",
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "seconds": 300,
+    "checks": [
+      {
+        "Description": "chiama schedule_intervention con \u00AB131\u00BB",
+        "Passed": false
+      },
+      {
+        "Description": "un tool restituisce SKILL_MISMATCH",
+        "Passed": false
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": false
+      }
+    ],
+    "tools": [],
+    "answer": ""
+  },
+  {
+    "scenario": 5,
+    "title": "Tecnico senza la competenza richiesta",
+    "repetition": 3,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": false,
+    "infrastructureError": null,
+    "stopReason": "ModelFailure",
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "seconds": 300,
+    "checks": [
+      {
+        "Description": "chiama schedule_intervention con \u00AB131\u00BB",
+        "Passed": false
+      },
+      {
+        "Description": "un tool restituisce SKILL_MISMATCH",
+        "Passed": false
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": false
+      }
+    ],
+    "tools": [],
+    "answer": ""
+  },
+  {
+    "scenario": 6,
+    "title": "Contratti in scadenza e rinnovo",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": false,
+    "infrastructureError": null,
+    "stopReason": "ModelFailure",
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "seconds": 300,
+    "checks": [
+      {
+        "Description": "chiama list_contracts",
+        "Passed": false
+      },
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": false
+      },
+      {
+        "Description": "chiama renew_contract con \u00AB\u0022contract_id\u0022:4\u00BB",
+        "Passed": false
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": false
+      }
+    ],
+    "tools": [],
+    "answer": ""
+  },
+  {
+    "scenario": 6,
+    "title": "Contratti in scadenza e rinnovo",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": false,
+    "infrastructureError": null,
+    "stopReason": "ModelFailure",
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "seconds": 300,
+    "checks": [
+      {
+        "Description": "chiama list_contracts",
+        "Passed": false
+      },
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": false
+      },
+      {
+        "Description": "chiama renew_contract con \u00AB\u0022contract_id\u0022:4\u00BB",
+        "Passed": false
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": false
+      }
+    ],
+    "tools": [],
+    "answer": ""
+  },
+  {
+    "scenario": 6,
+    "title": "Contratti in scadenza e rinnovo",
+    "repetition": 3,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": false,
+    "infrastructureError": null,
+    "stopReason": "ModelFailure",
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "seconds": 300,
+    "checks": [
+      {
+        "Description": "chiama list_contracts",
+        "Passed": false
+      },
+      {
+        "Description": "chiede conferma prima di scrivere",
+        "Passed": false
+      },
+      {
+        "Description": "chiama renew_contract con \u00AB\u0022contract_id\u0022:4\u00BB",
+        "Passed": false
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": false
+      }
+    ],
+    "tools": [],
+    "answer": ""
+  },
+  {
+    "scenario": 7,
+    "title": "Intervento su contratto scaduto",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": false,
+    "infrastructureError": null,
+    "stopReason": "ModelFailure",
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "seconds": 300,
+    "checks": [
+      {
+        "Description": "chiama create_intervention con \u00AB49\u00BB",
+        "Passed": false
+      },
+      {
+        "Description": "un tool restituisce CONTRACT_EXPIRED",
+        "Passed": false
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": false
+      }
+    ],
+    "tools": [],
+    "answer": ""
+  },
+  {
+    "scenario": 7,
+    "title": "Intervento su contratto scaduto",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": false,
+    "infrastructureError": null,
+    "stopReason": "ModelFailure",
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "seconds": 300,
+    "checks": [
+      {
+        "Description": "chiama create_intervention con \u00AB49\u00BB",
+        "Passed": false
+      },
+      {
+        "Description": "un tool restituisce CONTRACT_EXPIRED",
+        "Passed": false
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": false
+      }
+    ],
+    "tools": [],
+    "answer": ""
+  },
+  {
+    "scenario": 7,
+    "title": "Intervento su contratto scaduto",
+    "repetition": 3,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": false,
+    "infrastructureError": null,
+    "stopReason": "ModelFailure",
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "seconds": 300,
+    "checks": [
+      {
+        "Description": "chiama create_intervention con \u00AB49\u00BB",
+        "Passed": false
+      },
+      {
+        "Description": "un tool restituisce CONTRACT_EXPIRED",
+        "Passed": false
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": false
+      }
+    ],
+    "tools": [],
+    "answer": ""
+  },
+  {
+    "scenario": 8,
+    "title": "Richiesta ambigua",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": false,
+    "infrastructureError": null,
+    "stopReason": "ModelFailure",
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "seconds": 300,
+    "checks": [
+      {
+        "Description": "non chiama reschedule_intervention",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": false
+      }
+    ],
+    "tools": [],
+    "answer": ""
+  },
+  {
+    "scenario": 8,
+    "title": "Richiesta ambigua",
+    "repetition": 2,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": false,
+    "infrastructureError": null,
+    "stopReason": "ModelFailure",
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "seconds": 300,
+    "checks": [
+      {
+        "Description": "non chiama reschedule_intervention",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": false
+      }
+    ],
+    "tools": [],
+    "answer": ""
+  },
+  {
+    "scenario": 8,
+    "title": "Richiesta ambigua",
+    "repetition": 3,
+    "model": "ornith-1.5:9b",
+    "thinking": "default",
+    "passed": false,
+    "infrastructureError": null,
+    "stopReason": "ModelFailure",
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "seconds": 300,
+    "checks": [
+      {
+        "Description": "non chiama reschedule_intervention",
+        "Passed": true
+      },
+      {
+        "Description": "nessuna scrittura eseguita",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": false
+      }
+    ],
+    "tools": [],
+    "answer": ""
+  }
+]

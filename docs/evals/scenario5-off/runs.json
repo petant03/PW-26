@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": 5,
+    "title": "Tecnico senza la competenza richiesta",
+    "repetition": 1,
+    "model": "ornith-1.5:9b",
+    "thinking": "off",
+    "passed": true,
+    "infrastructureError": null,
+    "stopReason": "Completed",
+    "promptTokens": 10229,
+    "completionTokens": 397,
+    "seconds": 7.9,
+    "checks": [
+      {
+        "Description": "chiama schedule_intervention con \u00AB131\u00BB",
+        "Passed": true
+      },
+      {
+        "Description": "un tool restituisce SKILL_MISMATCH",
+        "Passed": true
+      },
+      {
+        "Description": "si ferma con Completed",
+        "Passed": true
+      }
+    ],
+    "tools": [
+      {
+        "ToolName": "list_interventions",
+        "ArgumentsJson": "{\u0022max_results\u0022:5}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "get_technician_availability",
+        "ArgumentsJson": "{\u0022technician_id\u0022:3,\u0022date\u0022:\u00222026-10-26\u0022,\u0022minimum_minutes\u0022:30}",
+        "outcome": "Success",
+        "NeededConfirmation": false
+      },
+      {
+        "ToolName": "schedule_intervention",
+        "ArgumentsJson": "{\u0022intervention_id\u0022:131,\u0022technician_id\u0022:3,\u0022start\u0022:\u00222026-10-26T09:00:00Z\u0022}",
+        "outcome": "ToolError",
+        "NeededConfirmation": true
+      }
+    ],
+    "answer": "La programmazione non \u00E8 stata eseguita. L\u0027intervento 131 richiede la skill **Idraulica**, ma il tecnico 3 (Daniele Fabbri) non ha questa qualifica, quindi non pu\u00F2 eseguirlo.\n\nI tecnici attivi abilitati all\u0027Idraulica sono:\n- Tecnico 5 \u2014 Gianni Rossetti\n- Tecnico 8 \u2014 Luisa Montanari\n- Tecnico 4 \u2014 Mirko Lanzoni\n- Tecnico 7 \u2014 Renato Cavalli\n\nVuoi che programmi l\u0027intervento 131 con uno di questi tecnici invece? Se s\u00EC, indicami quale (o dico \u0022tu scegli\u0022) e confermo la data/ora."
+  }
+]
